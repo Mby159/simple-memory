@@ -1,23 +1,20 @@
 # simple-memory
 
-Simple cross-session memory for AI agents.
+Simple cross-session memory for AI agents. Works with any AI Agent framework that supports hooks or file system access.
 
 ## Overview
 
-A ZCode skill that provides persistent memory across sessions using plain text files. No external services, no LLM API needed for storage.
+A universal memory skill that provides persistent memory across sessions using plain text files. No external services, no LLM API needed for storage.
 
-## Files
+**Compatible with: ZCode, Claude Code, Cursor, and any AI Agent with hook/file system support.**
 
-```
-simple-memory/
-├── SKILL.md             # ZCode Skill definition
-├── hooks/
-│   └── load-memory.js   # SessionStart hook to auto-load memory
-├── memory/
-│   ├── MEMORY.md        # Project knowledge
-│   └── USER.md          # User preferences
-└── README.md
-```
+## Features
+
+- Persistent memory across sessions via plain text files
+- Hermes-style dual-file structure (MEMORY.md + USER.md)
+- Auto-load at session start via hook
+- Framework agnostic - just needs Node.js for the hook script
+- No external services required
 
 ## Memory Structure
 
@@ -59,7 +56,12 @@ Based on Hermes agent memory design:
 }
 ```
 
-5. Restart ZCode
+### For Claude Code / Cursor Users
+
+1. Copy `hooks/load-memory.js` to your hooks directory
+2. Configure the SessionStart hook in your config
+3. Create `~/.zcode/memory/` with MEMORY.md and USER.md
+4. See your framework's hook documentation for the exact format
 
 ## Usage
 
@@ -96,6 +98,15 @@ At session start, memory files are auto-loaded into context.
 - 开启完全访问模式
 - 喜欢简洁直接的回复
 ```
+
+## Framework Compatibility
+
+| Framework | Compatible | Notes |
+|-----------|-----------|-------|
+| ZCode | ✅ | Full support |
+| Claude Code | ✅ | SessionStart hooks |
+| Cursor | ✅ | Similar hook system |
+| Other | ⚡ | Any hook/system that can run Node.js |
 
 ## License
 
