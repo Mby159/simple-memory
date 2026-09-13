@@ -2,6 +2,13 @@
 
 Simple cross-session memory for AI agents. Works with any AI Agent framework that supports hooks or file system access.
 
+## 状态
+
+本仓库是**技能/文档仓库**：只有 `SKILL.md`、`README.md` 和 `memory/` 下的示例文件，**没有可执行代码**，
+所以没有测试也没有 CI —— 这是设计如此，不是欠债（实测：仓库内没有任何 `test_*` 文件）。
+
+要在 GitHub 上标记为 archived，需要在仓库设置里操作，代码侧没有可改的东西。
+
 ## Overview
 
 A universal memory skill that provides persistent memory across sessions using plain text files. No external services, no LLM API needed for storage.
